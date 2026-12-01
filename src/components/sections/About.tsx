@@ -1,104 +1,63 @@
 import React from 'react';
-import { Server, Code } from 'lucide-react';
-import Image from 'next/image';
+import { Layers, Server, Shield, Terminal } from 'lucide-react';
+import { operatingPillars, profile } from '@/lib/profileData';
+
+const pillarIcons = [Server, Terminal, Layers];
 
 const About = () => {
   return (
-    <section
-      id="about"
-      className="min-h-screen flex items-center justify-center pt-20 py-12 relative"
-    >
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="flex flex-col md:flex-row gap-10 items-center">
-          {/* --- left profile --- */}
-          <div className="w-full md:w-5/12 relative group">
-            <div className="absolute inset-0 bg-gradient-to-r from-emerald-600 to-lime-600 rounded-2xl blur-2xl opacity-40 group-hover:opacity-60 transition-opacity duration-500"></div>
-            <div className="relative w-full max-w-sm mx-auto aspect-square bg-[#0a0a0a] rounded-2xl overflow-hidden border border-emerald-500/20 glass-panel flex flex-col justify-end group-hover:scale-[1.02] transition-transform duration-500">
-              {/* Full Background Video */}
-              <video
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-500"
-              >
-                <source src="/my-profile.mp4" type="video/mp4" />
-              </video>
-
-              {/* Gradient Overlay - Adjusted to be clearer */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent"></div>
-
-              {/* Content */}
-              <div className="relative z-10 w-full">
-                <div className="text-center mb-1">
-                  <h3 className="text-xl md:text-3xl font-bold text-white font-mono tracking-tighter drop-shadow-lg">
-                    SOMKID SODSAI
-                  </h3>
-                  <div className="flex items-center justify-center gap-2 mt-2">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_10px_#10b981]"></span>
-                    <p className="text-emerald-400 font-mono text-xs md:text-sm font-bold drop-shadow-md">
-                      System Administrator
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex border-t border-white/10 bg-black/40 backdrop-blur-md">
-                  <div className="flex-1 py-2 md:py-3 text-center border-r border-white/10">
-                    <div className="text-sm md:text-xl font-bold text-white">1+</div>
-                    <div className="text-[9px] md:text-[10px] uppercase text-gray-400 tracking-wider">
-                      Year Exp
-                    </div>
-                  </div>
-                  <div className="flex-1 py-2 md:py-3 text-center">
-                    <div className="text-sm md:text-xl font-bold text-white">100%</div>
-                    <div className="text-[9px] md:text-[10px] uppercase text-gray-400 tracking-wider">
-                      Passion
-                    </div>
-                  </div>
-                </div>
-              </div>
+    <section id="about" className="py-24 md:py-28 relative border-t border-white/[0.06]">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="lg:col-span-5 space-y-5">
+            <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-emerald-400">
+              <Shield size={14} />
+              <span>How I Operate</span>
             </div>
-          </div>
 
-          {/* --- right profile --- */}
-          <div className="w-full md:w-7/12 space-y-4 md:space-y-6">
-            <h2 className="text-xl sm:text-3xl md:text-5xl font-bold leading-tight">
-              <span className="text-emerald-500 font-mono text-xs md:text-base block mb-1">
-                &lt;WhoAmI /&gt;
-              </span>
-              SMALL <span className="text-lime-400">EXPERIENCE</span> <br />
-              BIG <span className="text-teal-400">AMBITION</span>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white leading-tight">
+              Bridging On-Premises Reliability with Modern Automation
             </h2>
 
-            <div className="space-y-3 text-gray-400 text-xs md:text-sm leading-relaxed font-light">
-              <p>
-                I&apos;m a{' '}
-                <span className="text-white font-medium">Junior System Administrator</span> who
-                learns best by getting my hands dirty. With{' '}
-                <span className="text-white font-medium">1 year of hands-on experience</span>,
-                I&apos;ve worked across servers, infrastructure, and application development.
-              </p>
-              <p>
-                I stay curious, keep pushing myself, and refine my skills by tackling different
-                challenges along the way.
-              </p>
-            </div>
+            <p className="text-slate-300 text-sm md:text-base leading-relaxed">
+              Supporting mission-critical enterprise workloads at {profile.location} taught me that strong system administration combines disciplined troubleshooting with repeatable software tooling.
+            </p>
 
-            <div className="grid grid-cols-2 gap-3">
-              <div className="p-3 border border-emerald-500/20 rounded bg-emerald-500/5">
-                <h4 className="font-mono text-emerald-400 mb-1 flex items-center gap-2 text-sm">
-                  <Server size={14} /> <span className="hidden md:inline">Core Infrastructure</span>
-                </h4>
-                <p className="text-[10px] text-gray-500">Linux, VMware, Networking, Cloud Basics</p>
-              </div>
-              <div className="p-3 border border-lime-500/20 rounded bg-lime-500/5">
-                <h4 className="font-mono text-lime-400 mb-1 flex items-center gap-2 text-sm">
-                  <Code size={14} />{' '}
-                  <span className="hidden md:inline">Automation & Operations</span>
-                </h4>
-                <p className="text-[10px] text-gray-500">Docker, CI/CD, Scripting, Monitoring</p>
-              </div>
-            </div>
+            <p className="text-slate-400 text-sm leading-relaxed">
+              When manual daily checks or scattered asset spreadsheets slow down operations, I build focused internal tools—like <span className="text-white font-medium">InfraHealth</span> and <span className="text-white font-medium">SysOps IT Asset Inventory</span>—so teams gain visibility without adding operational risk.
+            </p>
+          </div>
+
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4">
+            {operatingPillars.map((pillar, idx) => {
+              const Icon = pillarIcons[idx % pillarIcons.length];
+              return (
+                <div
+                  key={pillar.title}
+                  className="editorial-surface rounded-2xl p-6 flex flex-col sm:flex-row sm:items-start gap-4 hover:border-emerald-500/30 transition-colors"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400 shrink-0">
+                    <Icon size={18} />
+                  </div>
+                  <div className="space-y-2">
+                    <h3 className="text-base md:text-lg font-bold text-white">{pillar.title}</h3>
+                    <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
+                      {pillar.description}
+                    </p>
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      {pillar.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08] text-[11px] font-mono text-slate-300"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

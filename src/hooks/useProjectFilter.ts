@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Project } from '@/types/project';
 
+const getNormalizedCategory = (project: Project) => (project.category || 'Other').trim();
+
 export function useProjectFilter(initialProjects: Project[]) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
@@ -9,12 +11,7 @@ export function useProjectFilter(initialProjects: Project[]) {
   const categories = useMemo(() => {
     const cats = new Set<string>();
     initialProjects.forEach((p) => {
-      const stack = (p.tech_stack || []).map((s) => s.toLowerCase());
-      if (stack.includes('next.js') || stack.includes('react')) cats.add('WEB APP');
-      else if (stack.includes('ansible') || stack.includes('terraform')) cats.add('INFRA');
-      else if (stack.includes('python')) cats.add('SCRIPT');
-      else if (stack.includes('security')) cats.add('SEC');
-      else cats.add('PROJECT');
+      cats.add(getNormalizedCategory(p));
     });
     return Array.from(cats);
   }, [initialProjects]);
@@ -29,18 +26,15 @@ export function useProjectFilter(initialProjects: Project[]) {
 
   const filteredProjects = useMemo(() => {
     return initialProjects.filter((project) => {
+      const q = searchQuery.toLowerCase();
       const matchesSearch =
-        (project.title || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
-        (project.description || '').toLowerCase().includes(searchQuery.toLowerCase());
+        (project.title || '').toLowerCase().includes(q) ||
+        (project.description || '').toLowerCase().includes(q) ||
+        (project.tech_stack || []).some((t) => t.toLowerCase().includes(q));
 
-      const stack = (project.tech_stack || []).map((s) => s.toLowerCase());
-      let category = 'PROJECT';
-      if (stack.includes('next.js') || stack.includes('react')) category = 'WEB APP';
-      else if (stack.includes('ansible') || stack.includes('terraform')) category = 'INFRA';
-      else if (stack.includes('python')) category = 'SCRIPT';
-      else if (stack.includes('security')) category = 'SEC';
-
-      const matchesCategory = selectedCategory ? category === selectedCategory : true;
+      const matchesCategory = selectedCategory
+        ? getNormalizedCategory(project) === selectedCategory
+        : true;
       const matchesTech = selectedTech ? (project.tech_stack || []).includes(selectedTech) : true;
 
       return matchesSearch && matchesCategory && matchesTech;

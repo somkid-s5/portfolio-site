@@ -1,0 +1,418 @@
+import type { Project } from '@/types/project';
+
+export interface HeroMetric {
+  value: string;
+  label: string;
+  detail: string;
+}
+
+export interface ExperienceItem {
+  id: string;
+  role: string;
+  company: string;
+  period: string;
+  current?: boolean;
+  clientSite?: string;
+  achievements?: string[];
+  responsibilities: string[];
+  tags: string[];
+}
+
+export interface EducationItem {
+  degree: string;
+  institution: string;
+  major: string;
+  period: string;
+  gpax: string;
+}
+
+export interface SkillGroup {
+  id: string;
+  title: string;
+  subtitle: string;
+  items: string[];
+}
+
+export interface OperatingPillar {
+  title: string;
+  description: string;
+  tags: string[];
+}
+
+export const profile = {
+  name: 'Somkid Sodsai',
+  handle: 'SMART',
+  role: 'System Administrator',
+  subtitle: 'Infrastructure & Cloud',
+  location: 'Bangkok, Thailand',
+  email: 'somkids.sodsai@gmail.com',
+  github: 'https://github.com/somkid-s5',
+  credly: 'https://www.credly.com/users/somkid-sodsai.cc51961a',
+  docs: 'https://doc.smart-th.com',
+  website: 'https://smart-th.com',
+  resumeUrl: '/resume.pdf',
+  summary:
+    'System Administrator with 2+ years of experience supporting 100+ virtual machines across 40+ VMware ESXi hosts. Hands-on across Windows Server, Linux, Oracle Solaris, SAN storage, backup and recovery, and PowerShell/Bash automation.',
+} as const;
+
+export const heroMetrics: HeroMetric[] = [
+  {
+    value: '2+ Years',
+    label: 'Infrastructure Ops',
+    detail: 'Enterprise production systems',
+  },
+  {
+    value: '100+ VMs',
+    label: '40+ ESXi Hosts',
+    detail: 'VMware vSphere & vCenter',
+  },
+  {
+    value: '3,000',
+    label: 'AD Endpoints',
+    detail: 'Client-wide domain rollout',
+  },
+  {
+    value: '3.63',
+    label: 'B.Sc. ICT GPAX',
+    detail: 'Network & Cyber Security',
+  },
+];
+
+export const experiences: ExperienceItem[] = [
+  {
+    id: 'yip-in-tsoi',
+    role: 'System Administrator',
+    company: 'Yip In Tsoi Next Company Limited',
+    period: 'Jul 2024 – Present',
+    current: true,
+    clientSite: 'The Treasury Department, Thailand',
+    achievements: [
+      'Corrected Fibre Channel SAN paths during electrical maintenance, restoring ESXi storage access and affected VM services.',
+      'Contributed to the client’s first Active Directory rollout for 3,000 endpoints — joining devices, migrating user data, and resolving domain trust and application compatibility issues on-site and remotely.',
+      'Resolved a degraded ZFS storage pool incident on an Oracle SPARC T8-1 server.',
+      'Created and tested a P2V virtual machine copy of a legacy Windows Server 2008 R2 physical server using Disk2vhd and StarWind V2V Converter, verifying OS boot and application operation.',
+    ],
+    responsibilities: [
+      'Provision and patch VMs, manage snapshots, and expand compute/storage resources in VMware vSphere (ESXi and vCenter).',
+      'Monitor infrastructure health with Checkmk, verify Veritas NetBackup jobs, and execute data/VM restores as needed.',
+      'Administer Windows Server, Linux, Oracle Solaris, and IIS; manage Active Directory accounts, domain trusts, and Group Policy testing.',
+      'Maintain physical servers, enterprise storage arrays, and Fibre Channel SAN switches, including disk replacement, zoning, and path troubleshooting.',
+      'Administer Oracle Database 12c/19c (installation, RMAN backup/recovery, Data Pump, users, tablespaces) and support a 12c-to-19c migration in a test environment.',
+      'Troubleshoot on-premises applications and write PowerShell and Bash scripts for log cleanup, backup log collection, and daily health checks.',
+    ],
+    tags: [
+      'VMware vSphere',
+      'Windows Server & AD',
+      'Linux & Solaris',
+      'SAN Storage',
+      'Oracle DB 12c/19c',
+      'Checkmk & NetBackup',
+    ],
+  },
+  {
+    id: 'ntt-thailand',
+    role: 'Technical Services Intern',
+    company: 'NTT (Thailand) Limited',
+    period: 'Nov 2023 – Feb 2024',
+    current: false,
+    responsibilities: [
+      'Installed and configured Cisco routers, switches, and wireless access points on-site according to enterprise network designs.',
+    ],
+    tags: ['Cisco Routing & Switching', 'Wireless AP', 'On-site Deployment'],
+  },
+];
+
+export const education: EducationItem = {
+  degree: 'B.Sc. in Information and Communication Technology (ICT)',
+  institution: 'Ubon Ratchathani University',
+  major: 'Network Technology and Cyber Security',
+  period: '2020 – 2024',
+  gpax: '3.63',
+};
+
+export const skillGroups: SkillGroup[] = [
+  {
+    id: 'systems',
+    title: 'Systems & Identity',
+    subtitle: 'OS administration & directory services',
+    items: [
+      'Windows Server',
+      'Linux',
+      'Oracle Solaris',
+      'Active Directory',
+      'Group Policy (GPO)',
+      'IIS',
+    ],
+  },
+  {
+    id: 'virtualization',
+    title: 'Virtualization & Infrastructure',
+    subtitle: 'Compute, storage & hardware',
+    items: [
+      'VMware vSphere',
+      'ESXi & vCenter',
+      'VM Provisioning',
+      'P2V Migration',
+      'SAN / Fibre Channel',
+      'Server Hardware',
+    ],
+  },
+  {
+    id: 'monitoring-db',
+    title: 'Monitoring, Backup & Databases',
+    subtitle: 'Observability, DR & RDBMS',
+    items: [
+      'Checkmk',
+      'Veritas NetBackup',
+      'Oracle Database 12c / 19c',
+      'Data Pump & RMAN',
+      'Microsoft SQL Server',
+      'PostgreSQL & SQLite',
+    ],
+  },
+  {
+    id: 'automation-dev',
+    title: 'Scripting & Internal Tooling',
+    subtitle: 'Automation & full-stack apps',
+    items: [
+      'PowerShell',
+      'Bash',
+      'Python',
+      'Go / Wails',
+      'TypeScript / Next.js',
+      'Docker & Git',
+    ],
+  },
+  {
+    id: 'network-cloud',
+    title: 'Networking & Cloud',
+    subtitle: 'Enterprise connectivity & cloud foundations',
+    items: [
+      'TCP/IP',
+      'Cisco Routing & Switching',
+      'Oracle Cloud (OCI)',
+      'Google Cloud (GCP)',
+      'AWS Architecture',
+      'Fortinet Security',
+    ],
+  },
+];
+
+export const languages = [
+  { name: 'Thai', level: 'Native' },
+  { name: 'English', level: 'Technical Reading' },
+] as const;
+
+export const operatingPillars: OperatingPillar[] = [
+  {
+    title: 'Production Reliability First',
+    description:
+      'Day-to-day operations across 100+ VMs, SAN fabrics, Active Directory, and Oracle databases where uptime, clean recovery paths, and disciplined change verification matter.',
+    tags: ['vSphere', 'SAN & ZFS', 'NetBackup'],
+  },
+  {
+    title: 'Automate the Morning Round',
+    description:
+      'Replacing repetitive manual checks with PowerShell, Bash, and custom read-only desktop tooling like InfraHealth so issues are caught early with audit history.',
+    tags: ['PowerShell', 'Bash', 'Go & Wails'],
+  },
+  {
+    title: 'Documented Systems & Tooling',
+    description:
+      'Connecting physical servers, vCenter VMs, databases, and runbooks inside unified registries and technical documentation hubs for clean team handover.',
+    tags: ['SysOps Registry', 'RBAC', 'Nextra Docs'],
+  },
+];
+
+export const FLAGSHIP_PROJECT_SLUGS = [
+  'infrahealth',
+  'it-asset-inventory',
+  'nyra',
+  'portfolio-lab',
+] as const;
+
+const FLAGSHIP_PRIORITY = new Map<string, number>(
+  FLAGSHIP_PROJECT_SLUGS.map((slug, index) => [slug, index]),
+);
+
+export function sortProjectsForShowcase(projects: Project[]): Project[] {
+  return [...projects].sort((a, b) => {
+    const rankA = FLAGSHIP_PRIORITY.get(a.slug) ?? Number.MAX_SAFE_INTEGER;
+    const rankB = FLAGSHIP_PRIORITY.get(b.slug) ?? Number.MAX_SAFE_INTEGER;
+
+    if (rankA !== rankB) {
+      return rankA - rankB;
+    }
+
+    const timeA = Date.parse(a.published_at || a.created_at || '') || 0;
+    const timeB = Date.parse(b.published_at || b.created_at || '') || 0;
+    return timeB - timeA;
+  });
+}
+
+export interface CredlySkillBadge {
+  name: string;
+  vendor: 'Google Cloud' | 'Microsoft' | 'Fortinet';
+  issued: string;
+  domain: string;
+  imageUrl: string;
+  verifyUrl: string;
+}
+
+export const credlyGoogleCloudBadges: CredlySkillBadge[] = [
+  {
+    name: 'Configure Service Accounts and IAM Roles for Google Cloud Skill Badge',
+    vendor: 'Google Cloud',
+    issued: 'Apr 2026',
+    domain: 'IAM',
+    imageUrl: 'https://images.credly.com/images/374800df-53a7-407e-b660-1efa73da122a/image.png',
+    verifyUrl: 'https://www.credly.com/badges/3cfae2c0-c657-427d-94bf-02e637451e9d/public_url',
+  },
+  {
+    name: 'Deploy Kubernetes Applications on Google Cloud Skill Badge',
+    vendor: 'Google Cloud',
+    issued: 'Apr 2026',
+    domain: 'Kubernetes',
+    imageUrl: 'https://images.credly.com/images/f0388a0c-130f-47cd-8750-d6357e907e58/image.png',
+    verifyUrl: 'https://www.credly.com/badges/7ad1cec5-1add-4491-8df9-860b72db88e3/public_url',
+  },
+  {
+    name: 'Manage Kubernetes in Google Cloud Skill Badge',
+    vendor: 'Google Cloud',
+    issued: 'Apr 2026',
+    domain: 'Kubernetes',
+    imageUrl: 'https://images.credly.com/images/20cd679d-43c3-460e-979a-8feba38eaba6/image.png',
+    verifyUrl: 'https://www.credly.com/badges/1b682840-54f3-4de5-af12-4867342ba1d8/public_url',
+  },
+  {
+    name: 'Monitor and Log with Google Cloud Operations Suite Skill Badge',
+    vendor: 'Google Cloud',
+    issued: 'Apr 2026',
+    domain: 'Monitoring',
+    imageUrl: 'https://images.credly.com/images/030ef753-5a56-4a6b-887a-a329a1b0c986/image.png',
+    verifyUrl: 'https://www.credly.com/badges/766ad4b3-1a5b-4eae-8a66-0164787aedcd/public_url',
+  },
+  {
+    name: 'Monitoring in Google Cloud Skill Badge',
+    vendor: 'Google Cloud',
+    issued: 'Apr 2026',
+    domain: 'Monitoring',
+    imageUrl: 'https://images.credly.com/images/5a9654e8-37e5-4043-8a94-eeb0f98a2a9c/image.png',
+    verifyUrl: 'https://www.credly.com/badges/f0d7810c-380d-448f-a24a-87cbe96caa0f/public_url',
+  },
+  {
+    name: 'Implement Cloud Security Fundamentals on Google Cloud Skill Badge',
+    vendor: 'Google Cloud',
+    issued: 'Apr 2026',
+    domain: 'Security',
+    imageUrl: 'https://images.credly.com/images/f1dbea96-0ef4-4857-bb85-3d208a82de10/image.png',
+    verifyUrl: 'https://www.credly.com/badges/b1f040d1-0c16-4dd8-b0ff-0759904f17d5/public_url',
+  },
+  {
+    name: 'Mitigate Threats and Vulnerabilities with Security Command Center Skill Badge',
+    vendor: 'Google Cloud',
+    issued: 'Apr 2026',
+    domain: 'Security',
+    imageUrl: 'https://images.credly.com/images/122ab775-7bbd-4167-a3b5-5dd92b4e02f6/image.png',
+    verifyUrl: 'https://www.credly.com/badges/093abfc4-9eff-4589-913b-d12464d816e2/public_url',
+  },
+  {
+    name: 'The Basics of Google Cloud Compute Skill Badge',
+    vendor: 'Google Cloud',
+    issued: 'Apr 2026',
+    domain: 'Compute',
+    imageUrl: 'https://images.credly.com/images/7623fefd-ebbd-4d8f-a053-f41dca852d9e/image.png',
+    verifyUrl: 'https://www.credly.com/badges/260a50e3-6d56-4c21-b204-42b28aeddbcd/public_url',
+  },
+  {
+    name: 'Develop Serverless Applications on Cloud Run Skill Badge',
+    vendor: 'Google Cloud',
+    issued: 'Apr 2026',
+    domain: 'Cloud Run',
+    imageUrl: 'https://images.credly.com/images/71b9b0df-64f1-4c0a-867f-942e2a5a5a14/image.png',
+    verifyUrl: 'https://www.credly.com/badges/45d871af-74fd-4505-b1d9-b9d2dc7caac2/public_url',
+  },
+  {
+    name: 'Build Serverless Applications with Cloud Run Functions',
+    vendor: 'Google Cloud',
+    issued: 'Apr 2026',
+    domain: 'Serverless',
+    imageUrl: 'https://images.credly.com/images/68d09678-1374-4c02-a021-13657a5431c7/blob',
+    verifyUrl: 'https://www.credly.com/badges/0eb3a2d4-4f7e-4ef3-8ba0-fa0ad43fe10c/public_url',
+  },
+  {
+    name: 'Use APIs to Work with Cloud Storage Skill Badge',
+    vendor: 'Google Cloud',
+    issued: 'Apr 2026',
+    domain: 'Storage',
+    imageUrl: 'https://images.credly.com/images/0c6a247d-8bbd-407b-8f83-dd863d251587/image.png',
+    verifyUrl: 'https://www.credly.com/badges/92ff3013-36da-41bb-bd78-0000483e2e6b/public_url',
+  },
+  {
+    name: 'Prompt Design in Vertex AI Skill Badge',
+    vendor: 'Google Cloud',
+    issued: 'Apr 2026',
+    domain: 'GenAI',
+    imageUrl: 'https://images.credly.com/images/cef82b2e-970a-4318-8e59-c3e26b7f5c19/image.png',
+    verifyUrl: 'https://www.credly.com/badges/0da60c80-1988-4362-bf51-03785604918b/public_url',
+  },
+  {
+    name: 'Enhance Gemini Model Capabilities',
+    vendor: 'Google Cloud',
+    issued: 'Apr 2026',
+    domain: 'GenAI',
+    imageUrl: 'https://images.credly.com/images/9e6cd82e-c95d-4ffe-8190-32fdf032a4cb/blob',
+    verifyUrl: 'https://www.credly.com/badges/12dc7c39-36ac-4a93-a4ff-95cab4507b59/public_url',
+  },
+  {
+    name: 'Develop GenAI Apps with Gemini and Streamlit Skill Badge',
+    vendor: 'Google Cloud',
+    issued: 'Apr 2026',
+    domain: 'GenAI',
+    imageUrl: 'https://images.credly.com/images/1dbef1bd-cdb0-40e1-bff4-8200448c3161/blob',
+    verifyUrl: 'https://www.credly.com/badges/94444dae-46bd-4a2b-a0e8-734438121537/public_url',
+  },
+  {
+    name: 'Kickstarting Application Development with Gemini Code Assist',
+    vendor: 'Google Cloud',
+    issued: 'Aug 2026',
+    domain: 'AI Coding',
+    imageUrl: 'https://images.credly.com/images/5b6ab4b6-1a55-4976-a8e3-f05cbf37c4d3/blob',
+    verifyUrl: 'https://www.credly.com/badges/8f78b774-58a6-4f96-9228-7bc19b99829b/public_url',
+  },
+];
+
+export const credlyEventAndPathwayBadges: CredlySkillBadge[] = [
+  {
+    name: 'AI Skills Fest 2026',
+    vendor: 'Microsoft',
+    issued: 'Jun 2026',
+    domain: 'Event Badge',
+    imageUrl: 'https://images.credly.com/images/082c8d0c-5232-4597-b6c4-6bebcc4f3046/blob',
+    verifyUrl: 'https://www.credly.com/badges/c19a5166-6cbf-443e-8118-6f57fadd1ca2/public_url',
+  },
+  {
+    name: 'Fortinet NSE 3 Certified in Cybersecurity',
+    vendor: 'Fortinet',
+    issued: 'Dec 2025 – Dec 2027',
+    domain: 'FCA/FCF Pathway',
+    imageUrl: 'https://images.credly.com/images/7ca06297-1543-4ed2-b9fc-7f0af8635700/blob',
+    verifyUrl: 'https://www.credly.com/badges/e61dcc9d-1eca-42bf-a58b-5dc18b8a0c42/public_url',
+  },
+  {
+    name: 'Fortinet NSE 2 Certified in Cybersecurity',
+    vendor: 'Fortinet',
+    issued: 'Dec 2025 – Dec 2027',
+    domain: 'FCA/FCF Pathway',
+    imageUrl: 'https://images.credly.com/images/a30952f3-f354-4233-b02a-690ffe95d190/blob',
+    verifyUrl: 'https://www.credly.com/badges/2b1afafb-6054-4bd6-8cdc-c4518e0cb1ba/public_url',
+  },
+  {
+    name: 'Fortinet NSE 1 Certified in Cybersecurity',
+    vendor: 'Fortinet',
+    issued: 'Dec 2025 – Dec 2027',
+    domain: 'FCA/FCF Pathway',
+    imageUrl: 'https://images.credly.com/images/0dc7965b-8507-4312-9c12-1add6c50fa49/blob',
+    verifyUrl: 'https://www.credly.com/badges/f7bcfa64-a60c-4098-8bd6-93d71f53a461/public_url',
+  },
+];

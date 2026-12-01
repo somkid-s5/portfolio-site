@@ -50,6 +50,7 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "placehold.co" },
       { protocol: "https", hostname: "**.supabase.co" }, // Allow Supabase Storage
+      { protocol: "https", hostname: "images.credly.com" }, // Allow official Credly badge artwork
     ],
   },
   experimental: {

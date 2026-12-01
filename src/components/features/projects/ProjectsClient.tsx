@@ -26,7 +26,7 @@ const ProjectsClient = ({ initialProjects }: ProjectsClientProps) => {
   } = useProjectFilter(initialProjects);
 
   return (
-    <div className="min-h-screen bg-bg text-white selection:bg-emerald-500 selection:text-black font-sans">
+    <div className="min-h-screen bg-[#06080A] text-white selection:bg-emerald-500 selection:text-black font-sans">
       <main className="pt-32 pb-20 px-6 max-w-7xl mx-auto min-h-screen">
         <div className="mb-12">
           <h1 className="text-2xl md:text-7xl font-bold tracking-tighter mb-6 text-white">

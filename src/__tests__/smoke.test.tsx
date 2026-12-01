@@ -1,6 +1,9 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import ProjectCard from '@/components/features/projects/ProjectCard';
+import { sortProjectsForShowcase } from '@/lib/profileData';
+import { formatCertPeriod, getCredentialHref } from '@/lib/certification-utils';
+import type { Project } from '@/types/project';
 
 // Mock next/navigation
 vi.mock('next/navigation', () => ({
@@ -15,28 +18,88 @@ vi.mock('next/navigation', () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 
-const mockProject: any = {
+const makeProject = (overrides: Partial<Project>): Project => ({
   id: '1',
   title: 'Test Project',
   description: 'A test project description',
   slug: 'test-project',
-  tech_stack: ['React', 'Next.js'],
-  cover_image_url: '/test.jpg',
-  github_url: 'https://github.com/test/test',
-  demo_url: 'https://test.com',
-  created_at: '2023-01-01',
-  category: 'web',
-};
+  status: 'done',
+  tech_stack: ['Go', 'Svelte'],
+  cover_image_url: '/work/infrahealth.webp',
+  github_url: 'https://github.com/somkid-s5/test',
+  demo_url: 'https://smart-th.com',
+  started_at: null,
+  finished_at: null,
+  created_at: '2026-01-01T00:00:00Z',
+  updated_at: '2026-01-01T00:00:00Z',
+  content_md: null,
+  published_at: '2026-01-01T00:00:00Z',
+  category: 'Operations',
+  key_features: [],
+  ...overrides,
+});
 
 describe('ProjectCard', () => {
-  it('renders project title', () => {
-    render(<ProjectCard project={mockProject} />);
-    expect(screen.getByText('Test Project')).toBeDefined();
+  it('renders project title and Supabase category', () => {
+    render(<ProjectCard project={makeProject({ title: 'InfraHealth', category: 'Operations' })} />);
+    expect(screen.getByText('InfraHealth')).toBeDefined();
+    expect(screen.getByText('Operations')).toBeDefined();
   });
 
-  it('renders tech stack', () => {
-    render(<ProjectCard project={mockProject} />);
-    expect(screen.getByText('React')).toBeDefined();
-    expect(screen.getByText('Next.js')).toBeDefined();
+  it('renders tech stack badges', () => {
+    render(<ProjectCard project={makeProject({ tech_stack: ['Go', 'Svelte', 'Wails'] })} />);
+    expect(screen.getByText('Go')).toBeDefined();
+    expect(screen.getByText('Svelte')).toBeDefined();
+    expect(screen.getByText('Wails')).toBeDefined();
+  });
+});
+
+describe('sortProjectsForShowcase', () => {
+  it('places flagship projects ahead of newer general entries', () => {
+    const projects = [
+      makeProject({ id: '1', slug: 'to-do-app', published_at: '2026-12-01T10:00:00Z' }),
+      makeProject({ id: '2', slug: 'it-asset-inventory', published_at: '2025-01-01T10:00:00Z' }),
+      makeProject({ id: '3', slug: 'infrahealth', published_at: '2025-01-01T10:00:00Z' }),
+    ];
+
+    const sorted = sortProjectsForShowcase(projects);
+    expect(sorted.map((p) => p.slug)).toEqual(['infrahealth', 'it-asset-inventory', 'to-do-app']);
+  });
+});
+
+describe('formatCertPeriod', () => {
+  it('formats issue and expiry range', () => {
+    expect(
+      formatCertPeriod({
+        issue_date: '2025-12-17',
+        expiry_date: '2027-12-17',
+        notes: null,
+      }),
+    ).toBe('Dec 2025 – Dec 2027');
+  });
+
+  it('formats single issue date without N/A', () => {
+    expect(
+      formatCertPeriod({
+        issue_date: '2024-12-01',
+        expiry_date: null,
+        notes: null,
+      }),
+    ).toBe('Dec 2024');
+  });
+
+  it('only builds Credly URLs for UUID credential IDs when credential_url is absent', () => {
+    expect(
+      getCredentialHref({
+        credential_url: null,
+        credential_id: '324587005OCI25FNDCFA',
+      }),
+    ).toBeNull();
+    expect(
+      getCredentialHref({
+        credential_url: null,
+        credential_id: 'c563d84b-cc15-4bb5-bb9d-4e7750b9ae7a',
+      }),
+    ).toBe('https://www.credly.com/badges/c563d84b-cc15-4bb5-bb9d-4e7750b9ae7a');
   });
 });

@@ -1,3 +1,5 @@
+import { profile } from './profileData';
+
 export type SiteLink = {
   label: string;
   href: string;
@@ -5,37 +7,47 @@ export type SiteLink = {
 };
 
 export const navLinks: SiteLink[] = [
-  { label: "Home", href: "/#home" },
-  { label: "About", href: "/#about" },
-  { label: "Projects", href: "/#projects" },
-  { label: "Career", href: "/#career" },
-  { label: "Certifications", href: "/#certifications" },
-  { label: "Skills", href: "/#skills" },
-  { label: "Contact", href: "/#contact" },
-  { label: "Docs", href: "https://doc.smart-th.com", external: true },
+  { label: 'Home', href: '/#home' },
+  { label: 'Experience', href: '/#career' },
+  { label: 'Projects', href: '/#projects' },
+  { label: 'Skills', href: '/#skills' },
+  { label: 'Certifications', href: '/#certifications' },
+  { label: 'Contact', href: '/#contact' },
+  { label: 'Docs', href: profile.docs, external: true },
 ];
 
 export const siteConfig = {
-  name: "SMART",
-  shortName: "Portfolio",
-  description:
-    "Infrastructure-first full-stack engineer crafting resilient systems across bare metal, cloud, and web.",
-  url: "https://smart-th.com",
+  name: 'Somkid Sodsai',
+  shortName: 'System Administrator | Infrastructure & Cloud',
+  brand: profile.handle,
+  description: profile.summary,
+  url: profile.website,
+  location: profile.location,
+  resumePath: profile.resumeUrl,
   keywords: [
-    "Next.js 16",
-    "React 19",
-    "Tailwind v4",
-    "Portfolio",
-    "DevOps",
-    "SRE",
-    "Full Stack",
+    'Somkid Sodsai',
+    'System Administrator',
+    'Infrastructure Engineer',
+    'VMware vSphere',
+    'Windows Server',
+    'Active Directory',
+    'Linux',
+    'Oracle Solaris',
+    'Oracle Database',
+    'SAN Storage',
+    'Cloud Infrastructure',
+    'OCI',
+    'AWS',
+    'GCP',
   ] as string[],
   author: {
-    name: "Smart Somkid Sodsai",
-    email: "somkids.sodsai@gmail.com",
+    name: profile.name,
+    email: profile.email,
     social: {
-      github: "https://github.com/somkid-s5",
-      website: "https://smart-th.com",
+      github: profile.github,
+      credly: profile.credly,
+      docs: profile.docs,
+      website: profile.website,
     },
   },
 } as const;

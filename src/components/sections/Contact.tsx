@@ -1,60 +1,98 @@
-import React from 'react';
-import { Github, Linkedin, Mail, ExternalLink, Terminal } from 'lucide-react';
-import { siteConfig } from '@/lib/siteConfig';
+'use client';
+
+import React, { useState } from 'react';
+import { Award, BookOpen, Check, Copy, Download, ExternalLink, Github, Mail, Terminal } from 'lucide-react';
+import { profile } from '@/lib/profileData';
 
 const Contact = () => {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Fallback ignored when clipboard API is unavailable
+    }
+  };
+
   return (
-    <section id="contact" className="py-20 bg-[#050505] relative border-t border-gray-900">
-      <div className="max-w-5xl mx-auto px-6">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8">
-          {/* Left Side: Header & Text */}
-          <div className="text-center md:text-left max-w-lg">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-emerald-900/20 border border-emerald-500/30 text-emerald-400 text-[10px] font-mono tracking-widest mb-4">
-              <Terminal size={12} /> COMMUNICATION_UPLINK
+    <section id="contact" className="py-24 relative border-t border-white/[0.06]">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="editorial-surface rounded-2xl p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="max-w-xl space-y-3">
+            <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-emerald-400">
+              <Terminal size={14} />
+              <span>Interview &amp; Contact</span>
             </div>
-            <h2 className="text-xl md:text-3xl font-bold text-white mb-2">
-              Ready to <span className="text-emerald-500">Collaborate?</span>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white">
+              Ready to discuss System Administration &amp; Cloud roles
             </h2>
-            <p className="text-gray-400 text-xs">
-              Open for opportunities and interesting projects. Let's build something great together.
+            <p className="text-slate-400 text-sm md:text-base leading-relaxed">
+              Based in {profile.location}. Reach out directly by email, download the 1-page PDF resume, or review verified credentials and repositories.
             </p>
           </div>
 
-          {/* Right Side: Compact Cards */}
-          <div className="flex flex-wrap justify-center gap-4">
-            {/* Email */}
-            <a
-              href={`mailto:${siteConfig.author.email}`}
-              className="group flex items-center gap-3 px-5 py-3 bg-[#0a0a0a] border border-gray-800 rounded-lg hover:border-emerald-500/50 hover:bg-emerald-900/10 transition-all duration-300"
-            >
-              <div className="p-2 rounded-full bg-emerald-900/20 text-emerald-400 group-hover:scale-110 transition-transform">
-                <Mail size={18} />
-              </div>
-              <div className="text-left">
-                <div className="text-xs text-gray-500 font-mono">Email Me</div>
-                <div className="text-sm font-bold text-white group-hover:text-emerald-400 transition-colors">
-                  Send Message
-                </div>
-              </div>
-            </a>
+          <div className="flex flex-col gap-3 w-full lg:w-auto lg:min-w-[380px]">
+            <div className="flex flex-col sm:flex-row gap-3">
+              <a
+                href={`mailto:${profile.email}`}
+                className="flex-1 inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#06080A] font-semibold text-sm transition-colors"
+              >
+                <Mail size={16} />
+                <span>{profile.email}</span>
+              </a>
 
-            {/* GitHub */}
-            <a
-              href={siteConfig.author.social.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center gap-3 px-5 py-3 bg-[#0a0a0a] border border-gray-800 rounded-lg hover:border-purple-500/50 hover:bg-purple-900/10 transition-all duration-300"
-            >
-              <div className="p-2 rounded-full bg-purple-900/20 text-purple-400 group-hover:scale-110 transition-transform">
-                <Github size={18} />
-              </div>
-              <div className="text-left">
-                <div className="text-xs text-gray-500 font-mono">GitHub</div>
-                <div className="text-sm font-bold text-white group-hover:text-purple-400 transition-colors">
-                  View Code
-                </div>
-              </div>
-            </a>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl border border-white/15 bg-white/[0.03] hover:bg-white/[0.08] text-slate-200 text-xs font-mono transition-colors cursor-pointer"
+                aria-label="Copy email address"
+              >
+                {copied ? <Check size={15} className="text-emerald-400" /> : <Copy size={15} />}
+                <span>{copied ? 'Copied' : 'Copy'}</span>
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <a
+                href={profile.resumeUrl}
+                download="Somkid_Sodsai_Resume.pdf"
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg border border-white/10 bg-[#06080A]/70 hover:border-emerald-500/40 text-slate-200 text-xs font-mono transition-colors"
+              >
+                <Download size={14} className="text-emerald-400" />
+                <span>Resume</span>
+              </a>
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg border border-white/10 bg-[#06080A]/70 hover:border-white/25 text-slate-200 text-xs font-mono transition-colors"
+              >
+                <Github size={14} />
+                <span>GitHub</span>
+              </a>
+              <a
+                href={profile.credly}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg border border-white/10 bg-[#06080A]/70 hover:border-emerald-500/40 text-slate-200 text-xs font-mono transition-colors"
+              >
+                <Award size={14} className="text-emerald-400" />
+                <span>Credly</span>
+              </a>
+              <a
+                href={profile.docs}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg border border-white/10 bg-[#06080A]/70 hover:border-sky-500/40 text-slate-200 text-xs font-mono transition-colors"
+              >
+                <BookOpen size={14} className="text-sky-400" />
+                <span>Docs</span>
+                <ExternalLink size={11} className="opacity-60" />
+              </a>
+            </div>
           </div>
         </div>
       </div>

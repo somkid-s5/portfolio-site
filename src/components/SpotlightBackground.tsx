@@ -1,37 +1,39 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 
 export default function SpotlightBackground() {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const [hasMoved, setHasMoved] = useState(false);
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
       setMousePos({ x: e.clientX, y: e.clientY });
+      setHasMoved(true);
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
     };
   }, []);
 
-  const spotlightStyle = {
-    background: `radial-gradient(600px circle at ${mousePos.x}px ${mousePos.y}px, rgba(16, 185, 129, 0.1), transparent 40%)`,
-  };
-
   return (
     <>
-      <div
-        className="fixed inset-0 pointer-events-none z-30 transition-opacity duration-300"
-        style={spotlightStyle}
-      ></div>
-      <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10">
-        <div className="absolute top-0 -left-4 w-72 h-72 bg-emerald-600 rounded-full mix-blend-multiply filter blur-[100px] opacity-20 animate-blob"></div>
-        <div className="absolute top-0 -right-4 w-72 h-72 bg-teal-600 rounded-full mix-blend-multiply filter blur-[100px] opacity-20 animate-blob animation-delay-2000"></div>
-        <div className="absolute -bottom-8 left-20 w-72 h-72 bg-lime-600 rounded-full mix-blend-multiply filter blur-[100px] opacity-15 animate-blob animation-delay-4000"></div>
-        <div className="absolute inset-0 bg-[url('/noise.svg')] opacity-10 brightness-100 contrast-150"></div>
-        <div className="absolute inset-0 matrix-bg pointer-events-none"></div>
+      {hasMoved && (
+        <div
+          className="fixed inset-0 pointer-events-none z-30 transition-opacity duration-300 hidden md:block"
+          style={{
+            background: `radial-gradient(640px circle at ${mousePos.x}px ${mousePos.y}px, rgba(16, 185, 129, 0.055), transparent 45%)`,
+          }}
+          aria-hidden="true"
+        />
+      )}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10" aria-hidden="true">
+        <div className="absolute -top-40 right-[-10%] w-[620px] h-[620px] rounded-full bg-teal-500/[0.06] blur-[140px]" />
+        <div className="absolute top-[35%] -left-40 w-[520px] h-[520px] rounded-full bg-emerald-500/[0.04] blur-[140px]" />
+        <div className="absolute inset-0 bg-[url('/noise.svg')] opacity-[0.06] brightness-100 contrast-125" />
+        <div className="absolute inset-0 matrix-bg opacity-70" />
       </div>
     </>
   );

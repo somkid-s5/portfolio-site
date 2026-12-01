@@ -1,10 +1,11 @@
 import React from 'react';
 import ProjectsClient from '@/components/features/projects/ProjectsClient';
 import { PUBLIC_PROJECT_STATUSES } from '@/lib/public-content';
+import { sortProjectsForShowcase } from '@/lib/profileData';
 import { supabase } from '@/lib/supabase';
 import { Project } from '@/types/project';
 
-export const revalidate = 60; // Revalidate every 60 seconds
+export const revalidate = 60;
 
 export default async function ProjectsPage() {
   let projects: Project[] = [];
@@ -19,7 +20,7 @@ export default async function ProjectsPage() {
     if (error) {
       console.error('Error fetching projects:', error);
     } else {
-      projects = data || [];
+      projects = sortProjectsForShowcase(data || []);
     }
   } catch (err) {
     console.error('Unexpected error fetching projects:', err);

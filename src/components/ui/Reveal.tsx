@@ -14,6 +14,9 @@ export const Reveal = ({ children, width = '100%', delay = 0, direction = 'up' }
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -22,44 +25,39 @@ export const Reveal = ({ children, width = '100%', delay = 0, direction = 'up' }
         }
       },
       {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px', // Trigger slightly before bottom
+        threshold: 0.08,
+        rootMargin: '0px 0px -32px 0px',
       },
     );
 
-    if (ref.current) {
-      observer.observe(ref.current);
-    }
-
+    observer.observe(node);
     return () => {
-      if (ref.current) {
-        observer.unobserve(ref.current);
-      }
+      observer.unobserve(node);
     };
   }, []);
 
   const getTransform = () => {
     switch (direction) {
       case 'up':
-        return 'translateY(75px)';
+        return 'translateY(24px)';
       case 'down':
-        return 'translateY(-75px)';
+        return 'translateY(-24px)';
       case 'left':
-        return 'translateX(75px)';
+        return 'translateX(24px)';
       case 'right':
-        return 'translateX(-75px)';
+        return 'translateX(-24px)';
       default:
-        return 'translateY(75px)';
+        return 'translateY(24px)';
     }
   };
 
   return (
-    <div ref={ref} style={{ position: 'relative', width, overflow: 'hidden' }}>
+    <div ref={ref} style={{ position: 'relative', width }}>
       <div
         style={{
           transform: isVisible ? 'translate(0, 0)' : getTransform(),
           opacity: isVisible ? 1 : 0,
-          transition: `all 0.9s cubic-bezier(0.17, 0.55, 0.55, 1) ${delay}s`,
+          transition: `transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s, opacity 0.55s ease ${delay}s`,
         }}
       >
         {children}
