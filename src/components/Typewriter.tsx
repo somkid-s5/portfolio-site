@@ -19,29 +19,24 @@ const Typewriter = ({
 }: TypewriterProps) => {
   const [displayedText, setDisplayedText] = useState('');
   const [started, setStarted] = useState(false);
-  const [isTyping, setIsTyping] = useState(false);
 
   useEffect(() => {
     const startTimeout = setTimeout(() => {
       setStarted(true);
-      setIsTyping(true);
     }, delay);
     return () => clearTimeout(startTimeout);
   }, [delay]);
 
   useEffect(() => {
-    if (!started) return;
+    if (!started || displayedText.length >= text.length) return;
 
-    if (displayedText.length < text.length) {
-      const typeTimeout = setTimeout(() => {
-        setDisplayedText((prev) => text.slice(0, prev.length + 1));
-      }, speed);
-      return () => clearTimeout(typeTimeout);
-    }
-
-    setIsTyping(false);
-    return; // Explicitly return undefined for consistent return type
+    const typeTimeout = setTimeout(() => {
+      setDisplayedText((prev) => text.slice(0, prev.length + 1));
+    }, speed);
+    return () => clearTimeout(typeTimeout);
   }, [started, displayedText, text, speed]);
+
+  const isTyping = started && displayedText.length < text.length;
 
   return (
     <span className={className}>
