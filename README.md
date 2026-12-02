@@ -1,123 +1,103 @@
 <div align="center">
 
-#👨‍💻 Portfolio
+# SMART — Portfolio Site
 
-![Banner](images/banner.png)
+**System Administration · Infrastructure · Cloud Engineering**
 
-[![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.6-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4.1-38bdf8?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com/)
-[![Supabase](https://img.shields.io/badge/Supabase-green?style=for-the-badge&logo=supabase)](https://supabase.com/)
-[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](https://opensource.org/licenses/MIT)
+[![Portfolio homepage](public/work/my-portfolio.png)](https://www.smart-th.com)
 
-<br />
+[Live Portfolio](https://www.smart-th.com) · [Projects](https://www.smart-th.com/projects) · [Certifications](https://www.smart-th.com/certifications) · [Technical Docs](https://doc.smart-th.com)
+
+![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)
+![React](https://img.shields.io/badge/React-19-149eca?logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06b6d4?logo=tailwindcss)
+![Supabase](https://img.shields.io/badge/Supabase-Content-3ecf8e?logo=supabase)
 
 </div>
 
-## 🚀 Overview
+## Overview
 
-My Portfolio is a modern, production-ready personal website designed to showcase professional work, projects, certifications, and skills with a premium look and feel. Built with performance and SEO in mind, it leverages Server-Side Rendering (SSR) and a responsive design to deliver an exceptional user experience across all devices.
+A public engineering portfolio presenting Somkid Sodsai's infrastructure operations experience, technical skills, certifications, engineering projects, and technical documentation. The December 2026 redesign introduces a dark editorial homepage and dedicated project detail pages; portfolio content is backed by Supabase and maintained through a separate admin application.
 
-> "A modern, production-ready portfolio website showcasing professional work, projects, certifications, and skills. Built with Next.js and TypeScript, connected to Supabase for dynamic content."
+## Features
 
----
+- Redesigned homepage with professional profile, experience, skills, and flagship project highlights.
+- Dedicated project catalog and slug-based detail pages with Markdown and GitHub-flavored Markdown rendering.
+- Certification gallery and externally verifiable Credly skill badges.
+- Clear separation of production experience from cloud and modern infrastructure learning.
+- Downloadable résumé with public-safe information; responsive navigation and contact form.
+- SEO metadata, sitemap, robots configuration, and error/loading states.
 
-## ✨ Key Features
+## Product preview
 
-- **🎭 Dynamic Hero**: An engaging landing section featuring an animated typewriter effect that rotates through professional roles.
-- **📂 Projects Showcase**: A powerful grid/list view for projects with advanced filtering/search capabilities and detailed modal views.
-- **📜 Certifications Gallery**: A beautiful fullscreen viewer for certifications with smooth transition animations.
-- **⏳ Career Timeline**: An interactive visualization of work history and professional milestones.
-- **🧠 Skills Matrix**: A clear, categorized display of technical skills and proficiency levels.
-- **📧 Contact Form**: A secure, rate-limited contact form with real-time validation to easier communication.
-- **📱 Smooth Navigation**: Fully responsive navbar and mobile menu ensuring seamless navigation on devices from mobile to 4K.
+The homepage image above is an actual screenshot of the December redesign. The following links open individual live views rather than displaying unrelated project cover images as site screenshots.
 
----
+| View | Explore |
+| --- | --- |
+| Homepage and career | [Live homepage](https://www.smart-th.com) |
+| Project showcase and detail pages | [Project catalog](https://www.smart-th.com/projects) |
+| Certifications and badges | [Certifications](https://www.smart-th.com/certifications) |
+| Runbooks and engineering documentation | [Knowledge Hub](https://doc.smart-th.com) |
 
-## 🛠️ Tech Stack
+## Tech stack
 
-- **Framework**: [Next.js 16 (App Router)](https://nextjs.org/)
-- **Language**: [TypeScript 5.6](https://www.typescriptlang.org/)
-- **Library**: [React 19](https://react.dev/)
-- **Styling**: [Tailwind CSS 4.1](https://tailwindcss.com/)
-- **Animations**: [Framer Motion](https://www.framer.com/motion/)
-- **Icons**: [Lucide React](https://lucide.dev/)
-- **Backend / Database**: [Supabase](https://supabase.com/)
+| Layer | Technology |
+| --- | --- |
+| Web | Next.js 16 (App Router), React 19, TypeScript |
+| Styling | Tailwind CSS 4.1, Framer Motion, Lucide React |
+| Content | Supabase, React Markdown, remark-gfm |
+| Quality | ESLint 9, TypeScript, Vitest |
 
----
+## Local development
 
-## 🚀 Getting Started
-
-Follow these instructions to get a copy of the project up and running on your local machine for development and testing purposes.
-
-### Prerequisites
-
-Ensure you have the following installed:
-
-- [Node.js](https://nodejs.org/) (Version 18 or higher recommended)
-- [npm](https://www.npmjs.com/)
-
-### Installation
-
-1.  **Clone the repository:**
-
-    ```bash
-    git clone https://github.com/somkid-s5/portfolio-site.git
-    cd portfolio-site
-    ```
-
-2.  **Install dependencies:**
-
-    ```bash
-    npm install
-    ```
-
-3.  **Set up environment variables:**
-    Create a `.env.local` file in the root directory and add your Supabase credentials:
-
-    ```env
-    NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
-    NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-    ```
-
-4.  **Run the development server:**
-
-    ```bash
-    npm run dev
-    ```
-
-    Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
----
-
-## 📂 Project Structure
+Use Node.js 22 LTS and npm.
 
 ```bash
-src/
-├── app/              # Next.js App Router pages and layouts
-├── components/       # React components
-│   ├── sections/     # Main page sections (Hero, About, Projects, etc.)
-│   ├── features/     # Feature-specific components
-│   └── ui/           # Reusable UI components (Buttons, Cards, Inputs)
-├── lib/              # Utility functions and Supabase client configuration
-└── types/            # TypeScript type definitions and interfaces
+git clone https://github.com/somkid-s5/portfolio-site.git
+cd portfolio-site
+npm ci
 ```
 
-**Key Directories:**
+Configure `.env.local` with the project's public Supabase connection values:
 
-- `app/`: Contains the main application routes.
-- `components/sections/`: Components that make up the main landing page.
-- `lib/`: Helper functions and external service configurations.
+```dotenv
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
 
----
+Keep private credentials on the server and never commit environment files.
 
-## 👤 Author
+```bash
+npm run dev
+```
 
-**Smart Somkid Sodsai**
+Open http://localhost:3000.
 
-- Website: [smart-th.com](https://smart-th.com)
-- GitHub: [@somkid-s5](https://github.com/somkid-s5)
+## Verification
 
-<div align="center">
-  <sub>Built with ❤️ by Smart Somkid Sodsai</sub>
-</div>
+```bash
+npm run lint
+npm run typecheck
+npm run test -- --run
+npm run build
+```
+
+## Project structure
+
+| Path | Purpose |
+| --- | --- |
+| `src/app/` | Public routes, contact API, metadata and sitemap |
+| `src/components/sections/` | Homepage sections |
+| `src/lib/` | Profile data, content utilities and Supabase clients |
+| `public/work/` | Project cover assets |
+| `public/certs/` | Certification images |
+
+## Related repositories
+
+- [Portfolio Admin](https://github.com/somkid-s5/portfolio-admin) — content management.
+- [Portfolio Docs](https://github.com/somkid-s5/portfolio-doc) — engineering documentation and sanitized runbooks.
+
+## Author
+
+Somkid Sodsai · [GitHub](https://github.com/somkid-s5) · [Portfolio](https://www.smart-th.com)
