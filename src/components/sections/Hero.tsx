@@ -8,6 +8,7 @@ import {
   BookOpen,
   Download,
   Github,
+  Linkedin,
   MapPin,
 } from 'lucide-react';
 import { heroMetrics, profile } from '@/lib/profileData';
@@ -77,6 +78,17 @@ const Hero = () => {
                 <Github size={15} className="text-slate-300" />
                 <span>github.com/somkid-s5</span>
               </a>
+              {profile.linkedin && (
+                <a
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 hover:text-sky-300 transition-colors"
+                >
+                  <Linkedin size={15} className="text-sky-400" />
+                  <span>LinkedIn</span>
+                </a>
+              )}
               <a
                 href={profile.credly}
                 target="_blank"

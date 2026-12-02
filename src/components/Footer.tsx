@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, BookOpen, Github } from 'lucide-react';
+import { Award, BookOpen, Github, Linkedin } from 'lucide-react';
 import { profile } from '@/lib/profileData';
 
 const Footer = () => {
@@ -20,6 +20,17 @@ const Footer = () => {
             <Github size={14} />
             <span>GitHub</span>
           </a>
+          {profile.linkedin && (
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+            >
+              <Linkedin size={14} />
+              <span>LinkedIn</span>
+            </a>
+          )}
           <a
             href={profile.credly}
             target="_blank"

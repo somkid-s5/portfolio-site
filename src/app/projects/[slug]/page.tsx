@@ -1,5 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { PUBLIC_PROJECT_STATUSES } from '@/lib/public-content';
 import { supabase } from '@/lib/supabase';
 import { notFound } from 'next/navigation';
@@ -103,8 +105,79 @@ export default async function ProjectDetailPage({ params }: ProjectDetailProps) 
               <div className="text-sm md:text-base text-slate-300 leading-relaxed space-y-6">
                 <p>{project.description}</p>
                 {project.content_md && (
-                  <div className="editorial-surface rounded-xl p-6 text-sm text-slate-200 leading-relaxed whitespace-pre-wrap">
-                    {project.content_md}
+                  <div className="editorial-surface rounded-xl p-6 text-sm text-slate-200 leading-relaxed space-y-4">
+                    <ReactMarkdown
+                      remarkPlugins={[remarkGfm]}
+                      components={{
+                        h1: ({ children }) => (
+                          <h2 className="text-lg font-bold text-white mt-5 first:mt-0 mb-2">
+                            {children}
+                          </h2>
+                        ),
+                        h2: ({ children }) => (
+                          <h3 className="text-base font-bold text-white mt-5 first:mt-0 mb-2">
+                            {children}
+                          </h3>
+                        ),
+                        h3: ({ children }) => (
+                          <h4 className="text-sm font-semibold text-emerald-300 mt-4 first:mt-0 mb-1.5">
+                            {children}
+                          </h4>
+                        ),
+                        p: ({ children }) => (
+                          <p className="text-slate-300 leading-relaxed">{children}</p>
+                        ),
+                        ul: ({ children }) => (
+                          <ul className="list-disc pl-5 space-y-1.5 text-slate-300">{children}</ul>
+                        ),
+                        ol: ({ children }) => (
+                          <ol className="list-decimal pl-5 space-y-1.5 text-slate-300">
+                            {children}
+                          </ol>
+                        ),
+                        li: ({ children }) => <li className="leading-relaxed">{children}</li>,
+                        strong: ({ children }) => (
+                          <strong className="font-semibold text-white">{children}</strong>
+                        ),
+                        code: ({ children, className }) => {
+                          const isBlock = Boolean(className?.includes('language-'));
+                          if (isBlock) {
+                            return (
+                              <code className="block font-mono text-xs text-emerald-200">
+                                {children}
+                              </code>
+                            );
+                          }
+                          return (
+                            <code className="px-1.5 py-0.5 rounded bg-white/[0.07] border border-white/10 font-mono text-xs text-emerald-300">
+                              {children}
+                            </code>
+                          );
+                        },
+                        pre: ({ children }) => (
+                          <pre className="overflow-x-auto rounded-lg bg-[#06080A] border border-white/10 p-4 my-3">
+                            {children}
+                          </pre>
+                        ),
+                        a: ({ href, children }) => (
+                          <a
+                            href={href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-emerald-400 hover:text-emerald-300 underline underline-offset-2 break-all"
+                          >
+                            {children}
+                          </a>
+                        ),
+                        blockquote: ({ children }) => (
+                          <blockquote className="border-l-2 border-emerald-500/50 pl-4 italic text-slate-300 my-3">
+                            {children}
+                          </blockquote>
+                        ),
+                      }}
+                    >
+                      {project.content_md}
+                    </ReactMarkdown>
                   </div>
                 )}
               </div>

@@ -82,7 +82,7 @@ const personJsonLd = {
     '@type': 'CollegeOrUniversity',
     name: education.institution,
   },
-  sameAs: [profile.github, profile.credly, profile.docs],
+  sameAs: [profile.github, profile.credly, profile.docs, profile.linkedin].filter(Boolean),
 };
 
 type RootLayoutProps = {

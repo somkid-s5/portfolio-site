@@ -45,6 +45,7 @@ export const siteConfig = {
     email: profile.email,
     social: {
       github: profile.github,
+      linkedin: profile.linkedin,
       credly: profile.credly,
       docs: profile.docs,
       website: profile.website,

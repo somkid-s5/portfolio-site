@@ -30,6 +30,7 @@ export interface SkillGroup {
   id: string;
   title: string;
   subtitle: string;
+  tier: 'production' | 'learning';
   items: string[];
 }
 
@@ -47,9 +48,10 @@ export const profile = {
   location: 'Bangkok, Thailand',
   email: 'somkids.sodsai@gmail.com',
   github: 'https://github.com/somkid-s5',
+  linkedin: '' as string,
   credly: 'https://www.credly.com/users/somkid-sodsai.cc51961a',
   docs: 'https://doc.smart-th.com',
-  website: 'https://smart-th.com',
+  website: 'https://www.smart-th.com',
   resumeUrl: '/resume.pdf',
   summary:
     'System Administrator with 2+ years of experience supporting 100+ virtual machines across 40+ VMware ESXi hosts. Hands-on across Windows Server, Linux, Oracle Solaris, SAN storage, backup and recovery, and PowerShell/Bash automation.',
@@ -85,7 +87,7 @@ export const experiences: ExperienceItem[] = [
     company: 'Yip In Tsoi Next Company Limited',
     period: 'Jul 2024 – Present',
     current: true,
-    clientSite: 'The Treasury Department, Thailand',
+    clientSite: 'Large Government Enterprise Client (3,000+ endpoints)',
     achievements: [
       'Corrected Fibre Channel SAN paths during electrical maintenance, restoring ESXi storage access and affected VM services.',
       'Contributed to the client’s first Active Directory rollout for 3,000 endpoints — joining devices, migrating user data, and resolving domain trust and application compatibility issues on-site and remotely.',
@@ -135,6 +137,7 @@ export const skillGroups: SkillGroup[] = [
     id: 'systems',
     title: 'Systems & Identity',
     subtitle: 'OS administration & directory services',
+    tier: 'production',
     items: [
       'Windows Server',
       'Linux',
@@ -148,6 +151,7 @@ export const skillGroups: SkillGroup[] = [
     id: 'virtualization',
     title: 'Virtualization & Infrastructure',
     subtitle: 'Compute, storage & hardware',
+    tier: 'production',
     items: [
       'VMware vSphere',
       'ESXi & vCenter',
@@ -161,6 +165,7 @@ export const skillGroups: SkillGroup[] = [
     id: 'monitoring-db',
     title: 'Monitoring, Backup & Databases',
     subtitle: 'Observability, DR & RDBMS',
+    tier: 'production',
     items: [
       'Checkmk',
       'Veritas NetBackup',
@@ -173,27 +178,52 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'automation-dev',
     title: 'Scripting & Internal Tooling',
-    subtitle: 'Automation & full-stack apps',
+    subtitle: 'Operations automation & self-built tools',
+    tier: 'production',
     items: [
       'PowerShell',
       'Bash',
       'Python',
       'Go / Wails',
       'TypeScript / Next.js',
-      'Docker & Git',
+      'Git',
     ],
   },
   {
-    id: 'network-cloud',
-    title: 'Networking & Cloud',
-    subtitle: 'Enterprise connectivity & cloud foundations',
+    id: 'networking-security',
+    title: 'Networking & Security',
+    subtitle: 'Enterprise connectivity & firewall fundamentals',
+    tier: 'production',
     items: [
       'TCP/IP',
       'Cisco Routing & Switching',
-      'Oracle Cloud (OCI)',
-      'Google Cloud (GCP)',
-      'AWS Architecture',
-      'Fortinet Security',
+      'Wireless AP Deployment',
+      'DNS / NTP / TLS',
+      'Fortinet Security (FCA / FCF)',
+    ],
+  },
+  {
+    id: 'cloud-foundations',
+    title: 'Cloud Platforms',
+    subtitle: 'Certifications, bootcamps & structured labs',
+    tier: 'learning',
+    items: [
+      'Oracle Cloud (OCI Foundations Certified)',
+      'Google Cloud (GCP Bootcamp & Skill Badges)',
+      'AWS (Architecting on AWS Bootcamp)',
+      'Azure (AZ-104 Study & Labs)',
+    ],
+  },
+  {
+    id: 'containers-labs',
+    title: 'Containers & Modern Ops',
+    subtitle: 'Hands-on labs & portfolio engineering',
+    tier: 'learning',
+    items: [
+      'Docker (Labs & Portfolio)',
+      'Kubernetes / GKE (Skill Badges)',
+      'Linux Hardening & Nginx',
+      'GitHub Actions CI',
     ],
   },
 ];
@@ -383,14 +413,6 @@ export const credlyGoogleCloudBadges: CredlySkillBadge[] = [
 ];
 
 export const credlyEventAndPathwayBadges: CredlySkillBadge[] = [
-  {
-    name: 'AI Skills Fest 2026',
-    vendor: 'Microsoft',
-    issued: 'Jun 2026',
-    domain: 'Event Badge',
-    imageUrl: 'https://images.credly.com/images/082c8d0c-5232-4597-b6c4-6bebcc4f3046/blob',
-    verifyUrl: 'https://www.credly.com/badges/c19a5166-6cbf-443e-8118-6f57fadd1ca2/public_url',
-  },
   {
     name: 'Fortinet NSE 3 Certified in Cybersecurity',
     vendor: 'Fortinet',

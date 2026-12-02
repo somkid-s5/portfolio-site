@@ -1,7 +1,13 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import ProjectCard from '@/components/features/projects/ProjectCard';
-import { sortProjectsForShowcase } from '@/lib/profileData';
+import {
+  credlyEventAndPathwayBadges,
+  experiences,
+  profile,
+  skillGroups,
+  sortProjectsForShowcase,
+} from '@/lib/profileData';
 import { formatCertPeriod, getCredentialHref } from '@/lib/certification-utils';
 import type { Project } from '@/types/project';
 
@@ -101,5 +107,18 @@ describe('formatCertPeriod', () => {
         credential_id: 'c563d84b-cc15-4bb5-bb9d-4e7750b9ae7a',
       }),
     ).toBe('https://www.credly.com/badges/c563d84b-cc15-4bb5-bb9d-4e7750b9ae7a');
+  });
+});
+
+describe('profileData hygiene', () => {
+  it('uses canonical www.smart-th.com URL and anonymized enterprise client label', () => {
+    expect(profile.website).toBe('https://www.smart-th.com');
+    expect(experiences[0]?.clientSite).toBe('Large Government Enterprise Client (3,000+ endpoints)');
+  });
+
+  it('excludes event badges and separates production vs learning skill tiers', () => {
+    expect(credlyEventAndPathwayBadges.some((b) => /AI Skills Fest/i.test(b.name))).toBe(false);
+    expect(skillGroups.some((g) => g.tier === 'production')).toBe(true);
+    expect(skillGroups.some((g) => g.tier === 'learning')).toBe(true);
   });
 });

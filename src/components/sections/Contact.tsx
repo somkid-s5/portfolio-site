@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Award, BookOpen, Check, Copy, Download, ExternalLink, Github, Mail, Terminal } from 'lucide-react';
+import { Award, BookOpen, Check, Copy, Download, ExternalLink, Github, Linkedin, Mail, Terminal } from 'lucide-react';
 import { profile } from '@/lib/profileData';
 
 const Contact = () => {
@@ -55,11 +55,11 @@ const Contact = () => {
               </button>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div className="flex flex-wrap gap-2.5">
               <a
                 href={profile.resumeUrl}
                 download="Somkid_Sodsai_Resume.pdf"
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg border border-white/10 bg-[#06080A]/70 hover:border-emerald-500/40 text-slate-200 text-xs font-mono transition-colors"
+                className="flex-1 min-w-[90px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg border border-white/10 bg-[#06080A]/70 hover:border-emerald-500/40 text-slate-200 text-xs font-mono transition-colors"
               >
                 <Download size={14} className="text-emerald-400" />
                 <span>Resume</span>
@@ -68,16 +68,27 @@ const Contact = () => {
                 href={profile.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg border border-white/10 bg-[#06080A]/70 hover:border-white/25 text-slate-200 text-xs font-mono transition-colors"
+                className="flex-1 min-w-[90px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg border border-white/10 bg-[#06080A]/70 hover:border-white/25 text-slate-200 text-xs font-mono transition-colors"
               >
                 <Github size={14} />
                 <span>GitHub</span>
               </a>
+              {profile.linkedin && (
+                <a
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 min-w-[90px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg border border-white/10 bg-[#06080A]/70 hover:border-sky-500/40 text-slate-200 text-xs font-mono transition-colors"
+                >
+                  <Linkedin size={14} className="text-sky-400" />
+                  <span>LinkedIn</span>
+                </a>
+              )}
               <a
                 href={profile.credly}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg border border-white/10 bg-[#06080A]/70 hover:border-emerald-500/40 text-slate-200 text-xs font-mono transition-colors"
+                className="flex-1 min-w-[90px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg border border-white/10 bg-[#06080A]/70 hover:border-emerald-500/40 text-slate-200 text-xs font-mono transition-colors"
               >
                 <Award size={14} className="text-emerald-400" />
                 <span>Credly</span>
@@ -86,7 +97,7 @@ const Contact = () => {
                 href={profile.docs}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg border border-white/10 bg-[#06080A]/70 hover:border-sky-500/40 text-slate-200 text-xs font-mono transition-colors"
+                className="flex-1 min-w-[90px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg border border-white/10 bg-[#06080A]/70 hover:border-sky-500/40 text-slate-200 text-xs font-mono transition-colors"
               >
                 <BookOpen size={14} className="text-sky-400" />
                 <span>Docs</span>
