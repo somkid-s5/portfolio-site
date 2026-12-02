@@ -4,7 +4,7 @@
 
 **System Administration · Infrastructure · Cloud Engineering**
 
-[![Portfolio homepage](public/work/my-portfolio.png)](https://www.smart-th.com)
+[![SMART Portfolio product cover](assets/readme/cover.svg)](https://www.smart-th.com)
 
 [Live Portfolio](https://www.smart-th.com) · [Projects](https://www.smart-th.com/projects) · [Certifications](https://www.smart-th.com/certifications) · [Technical Docs](https://doc.smart-th.com)
 
@@ -31,7 +31,12 @@ A public engineering portfolio presenting Somkid Sodsai's infrastructure operati
 
 ## Product preview
 
-The homepage image above is an actual screenshot of the December redesign. The following links open individual live views rather than displaying unrelated project cover images as site screenshots.
+The cover above incorporates the existing December redesign screenshot without altering the UI.
+
+| Homepage |
+| :---: |
+| ![Homepage screenshot](public/work/my-portfolio.png) |
+ The following links open individual live views rather than displaying unrelated project cover images as site screenshots.
 
 | View | Explore |
 | --- | --- |
