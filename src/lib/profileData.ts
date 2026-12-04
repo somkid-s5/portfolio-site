@@ -54,7 +54,7 @@ export const profile = {
   website: 'https://www.smart-th.com',
   resumeUrl: '/resume.pdf',
   summary:
-    'System Administrator with 2+ years of experience supporting 100+ virtual machines across 40+ VMware ESXi hosts. Hands-on across Windows Server, Linux, Oracle Solaris, SAN storage, backup and recovery, and PowerShell/Bash automation.',
+    'System Administrator with 2+ years of enterprise data center experience managing 250+ virtual workloads across VMware, Oracle Solaris, and legacy Hyper-V, plus 50+ physical servers. Hands-on with Windows Server, Linux, SAN storage, backup and recovery, and PowerShell/Bash automation.',
 } as const;
 
 export const heroMetrics: HeroMetric[] = [
@@ -64,9 +64,9 @@ export const heroMetrics: HeroMetric[] = [
     detail: 'Enterprise production systems',
   },
   {
-    value: '100+ VMs',
-    label: '40+ ESXi Hosts',
-    detail: 'VMware vSphere & vCenter',
+    value: '250+',
+    label: 'Virtual Workloads',
+    detail: 'VMware, Solaris & legacy Hyper-V',
   },
   {
     value: '3,000',
@@ -98,7 +98,7 @@ export const experiences: ExperienceItem[] = [
       'Provision and patch VMs, manage snapshots, and expand compute/storage resources in VMware vSphere (ESXi and vCenter).',
       'Monitor infrastructure health with Checkmk, verify Veritas NetBackup jobs, and execute data/VM restores as needed.',
       'Administer Windows Server, Linux, Oracle Solaris, and IIS; manage Active Directory accounts, domain trusts, and Group Policy testing.',
-      'Maintain physical servers, enterprise storage arrays, and Fibre Channel SAN switches, including disk replacement, zoning, and path troubleshooting.',
+      'Maintain 50+ physical servers, enterprise storage arrays, and Fibre Channel SAN switches, including disk replacement, zoning, and path troubleshooting.',
       'Administer Oracle Database 12c/19c (installation, RMAN backup/recovery, Data Pump, users, tablespaces) and support a 12c-to-19c migration in a test environment.',
       'Troubleshoot on-premises applications and write PowerShell and Bash scripts for log cleanup, backup log collection, and daily health checks.',
     ],
@@ -237,7 +237,7 @@ export const operatingPillars: OperatingPillar[] = [
   {
     title: 'Production Reliability First',
     description:
-      'Day-to-day operations across 100+ VMs, SAN fabrics, Active Directory, and Oracle databases where uptime, clean recovery paths, and disciplined change verification matter.',
+      'Day-to-day operations across 250+ virtual workloads, 50+ physical servers, SAN fabrics, Active Directory, and Oracle databases, with a focus on uptime, recovery, and change verification.',
     tags: ['vSphere', 'SAN & ZFS', 'NetBackup'],
   },
   {
