@@ -18,7 +18,7 @@
 
 ## Overview
 
-A public engineering portfolio presenting Somkid Sodsai's infrastructure operations experience, technical skills, certifications, engineering projects, and technical documentation. The December 2026 redesign introduces a dark editorial homepage and dedicated project detail pages; portfolio content is backed by Supabase and maintained through a separate admin application.
+A public engineering portfolio presenting Somkid Sodsai's infrastructure operations experience, technical skills, certifications, engineering projects, and technical documentation. The current profile describes 2+ years of enterprise data center experience, 250+ virtual workloads across VMware, Oracle Solaris and legacy Hyper-V, and 50+ physical servers. The December 2026 redesign introduces a dark editorial homepage and dedicated project detail pages; portfolio content is backed by Supabase and maintained through a separate admin application.
 
 ## Features
 
@@ -26,17 +26,12 @@ A public engineering portfolio presenting Somkid Sodsai's infrastructure operati
 - Dedicated project catalog and slug-based detail pages with Markdown and GitHub-flavored Markdown rendering.
 - Certification gallery and externally verifiable Credly skill badges.
 - Clear separation of production experience from cloud and modern infrastructure learning.
-- Downloadable résumé with public-safe information; responsive navigation and contact form.
+- Updated [downloadable résumé](https://www.smart-th.com/resume.pdf) with public-safe information; responsive navigation and contact form.
 - SEO metadata, sitemap, robots configuration, and error/loading states.
 
 ## Product preview
 
-The cover above incorporates the existing December redesign screenshot without altering the UI.
-
-| Homepage |
-| :---: |
-| ![Homepage screenshot](public/work/my-portfolio.png) |
- The following links open individual live views rather than displaying unrelated project cover images as site screenshots.
+The cover uses the portrait region of an existing homepage capture with current profile metrics from `src/lib/profileData.ts`. It is editorial artwork, not a new full-page screenshot. The previous full homepage capture contains superseded metrics and is not displayed here. Explore the current live views below.
 
 | View | Explore |
 | --- | --- |
