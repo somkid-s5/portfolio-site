@@ -101,3 +101,22 @@ npm run build
 ## Author
 
 Somkid Sodsai · [GitHub](https://github.com/somkid-s5) · [Portfolio](https://www.smart-th.com)
+
+<!-- readme-gallery:start -->
+## Live website screenshots
+
+Captured from the public website by the repository screenshot workflow.
+
+### Homepage
+
+![Homepage](assets/readme/screenshots/home.png)
+
+### Project catalog
+
+![Project catalog](assets/readme/screenshots/projects.png)
+
+### Certifications
+
+![Certifications](assets/readme/screenshots/certifications.png)
+
+<!-- readme-gallery:end -->
