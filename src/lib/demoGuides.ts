@@ -16,16 +16,6 @@ const DEMO_GUIDES: Record<string, DemoGuide> = {
       'Test likes, bookmarks, comments, and dark/light editorial reading modes.',
     ],
   },
-  'portfolio-admin': {
-    badgeLabel: 'Interactive Sandbox',
-    ctaLabel: 'Launch Interactive Demo',
-    resetNote: 'Browser-local sandbox · Safe to create, edit & delete anything',
-    quickTrySteps: [
-      'Click "1-Click Enter Demo Sandbox" on the login screen.',
-      'Create or edit a project in the Tiptap editor with live portfolio preview.',
-      'Manage certifications or click "Reset Sandbox" in the top bar anytime.',
-    ],
-  },
   'memory-sprint': {
     badgeLabel: 'Live Interactive App',
     ctaLabel: 'Launch Interactive Demo',
