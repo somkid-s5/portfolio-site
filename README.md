@@ -22,23 +22,31 @@ A public engineering portfolio presenting Somkid Sodsai's infrastructure operati
 
 ## Features
 
-- Redesigned homepage with professional profile, experience, skills, and flagship project highlights.
-- Dedicated project catalog and slug-based detail pages with Markdown and GitHub-flavored Markdown rendering.
+- Homepage with professional experience, skills, featured projects, and earned certifications.
+- Project catalog and detail pages for completed and in-progress projects, with GitHub-flavored Markdown rendering.
 - Certification gallery and externally verifiable Credly skill badges.
 - Clear separation of production experience from cloud and modern infrastructure learning.
 - Updated [downloadable résumé](https://www.smart-th.com/resume.pdf) with public-safe information; responsive navigation and contact form.
 - SEO metadata, sitemap, robots configuration, and error/loading states.
 
-## Product preview
+<!-- readme-gallery:start -->
+## Product screenshots
 
-The cover incorporates the current live homepage screenshot captured in December 2026. The latest gallery below shows the homepage, project catalog and certifications.
+Captured from the public site by the repository screenshot workflow. Open the links to see the current pages.
 
-| View | Explore |
-| --- | --- |
-| Homepage and career | [Live homepage](https://www.smart-th.com) |
-| Project showcase and detail pages | [Project catalog](https://www.smart-th.com/projects) |
-| Certifications and badges | [Certifications](https://www.smart-th.com/certifications) |
-| Runbooks and engineering documentation | [Knowledge Hub](https://doc.smart-th.com) |
+### Homepage
+
+[![Homepage](assets/readme/screenshots/home.png)](https://www.smart-th.com)
+
+### Project catalog
+
+[![Project catalog](assets/readme/screenshots/projects.png)](https://www.smart-th.com/projects)
+
+### Certifications
+
+[![Certifications](assets/readme/screenshots/certifications.png)](https://www.smart-th.com/certifications)
+
+<!-- readme-gallery:end -->
 
 ## Tech stack
 
@@ -59,7 +67,7 @@ cd portfolio-site
 npm ci
 ```
 
-Configure `.env.local` with the project's public Supabase connection values:
+Set the Supabase URL and anonymous key in `.env.local`. The server checks `SUPABASE_URL` and `SUPABASE_ANON_KEY` first and accepts the `NEXT_PUBLIC_SUPABASE_*` variables shown below as a fallback. A production build requires both values.
 
 ```dotenv
 NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
@@ -101,22 +109,3 @@ npm run build
 ## Author
 
 Somkid Sodsai · [GitHub](https://github.com/somkid-s5) · [Portfolio](https://www.smart-th.com)
-
-<!-- readme-gallery:start -->
-## Live website screenshots
-
-Captured from the public website by the repository screenshot workflow.
-
-### Homepage
-
-![Homepage](assets/readme/screenshots/home.png)
-
-### Project catalog
-
-![Project catalog](assets/readme/screenshots/projects.png)
-
-### Certifications
-
-![Certifications](assets/readme/screenshots/certifications.png)
-
-<!-- readme-gallery:end -->
