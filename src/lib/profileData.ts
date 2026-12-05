@@ -257,7 +257,10 @@ export const operatingPillars: OperatingPillar[] = [
 export const FLAGSHIP_PROJECT_SLUGS = [
   'infrahealth',
   'it-asset-inventory',
+  'blog-app',
+  'portfolio-admin',
   'nyra',
+  'memory-sprint',
   'portfolio-lab',
 ] as const;
 

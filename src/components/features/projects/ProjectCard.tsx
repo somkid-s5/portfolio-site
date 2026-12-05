@@ -4,6 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { ArrowUpRight, BookOpen, Cloud, Code, ExternalLink, Github, Server } from 'lucide-react';
+import { getDemoGuide } from '@/lib/demoGuides';
 import { Project } from '@/types/project';
 
 interface ProjectCardProps {
@@ -49,6 +50,7 @@ const getCategoryMeta = (category?: string | null) => {
 const ProjectCard = ({ project }: ProjectCardProps) => {
   const router = useRouter();
   const categoryMeta = getCategoryMeta(project.category);
+  const demoGuide = getDemoGuide(project.slug, project.demo_url);
 
   const goToProject = () => {
     router.push(`/projects/${project.slug}`);
@@ -91,11 +93,19 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
           <span>{categoryMeta.label}</span>
         </span>
 
-        {project.status === 'in_progress' && (
-          <span className="px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-wider rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300">
-            Active
-          </span>
-        )}
+        <div className="flex items-center gap-2">
+          {demoGuide && (
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-mono rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              {demoGuide.badgeLabel}
+            </span>
+          )}
+          {project.status === 'in_progress' && (
+            <span className="px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-wider rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300">
+              Active
+            </span>
+          )}
+        </div>
       </div>
 
       <div className="relative z-10 flex-1 flex flex-col">
@@ -153,11 +163,15 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
                 e.stopPropagation();
                 window.open(project.demo_url!, '_blank', 'noopener,noreferrer');
               }}
-              className="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-400 hover:text-emerald-300 transition-colors z-20 relative cursor-pointer"
+              className={
+                demoGuide
+                  ? 'inline-flex items-center gap-1.5 text-xs font-mono font-semibold px-2.5 py-1 rounded-md bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 hover:bg-emerald-500 hover:text-[#06080A] transition-colors z-20 relative cursor-pointer'
+                  : 'inline-flex items-center gap-1.5 text-xs font-mono text-emerald-400 hover:text-emerald-300 transition-colors z-20 relative cursor-pointer'
+              }
               aria-label="View Live Demo"
             >
-              <ExternalLink size={15} />
-              <span>Demo</span>
+              <ExternalLink size={14} />
+              <span>{demoGuide ? 'Launch Demo' : 'Demo'}</span>
             </button>
           )}
           <span className="ml-auto text-[11px] font-mono text-slate-500 group-hover:text-slate-300 transition-colors">

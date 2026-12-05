@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import ProjectCard from '@/components/features/projects/ProjectCard';
+import { getDemoGuide } from '@/lib/demoGuides';
 import {
   credlyEventAndPathwayBadges,
   experiences,
@@ -57,6 +58,20 @@ describe('ProjectCard', () => {
     expect(screen.getByText('Go')).toBeDefined();
     expect(screen.getByText('Svelte')).toBeDefined();
     expect(screen.getByText('Wails')).toBeDefined();
+  });
+
+  it('shows interactive demo badge only when slug has guide and demo_url is set', () => {
+    render(
+      <ProjectCard
+        project={makeProject({
+          slug: 'blog-app',
+          demo_url: 'https://demo-blog.smart-th.com',
+        })}
+      />,
+    );
+    expect(screen.getByText('Live Full-Stack Demo')).toBeDefined();
+    expect(screen.getByText('Launch Demo')).toBeDefined();
+    expect(getDemoGuide('it-asset-inventory', null)).toBeNull();
   });
 });
 

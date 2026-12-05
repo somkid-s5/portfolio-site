@@ -7,7 +7,8 @@ import { supabase } from '@/lib/supabase';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft, Calendar, CheckCircle2, ExternalLink, Github, Layers } from 'lucide-react';
+import { ArrowLeft, Calendar, CheckCircle2, ExternalLink, Github, Layers, Sparkles } from 'lucide-react';
+import { getDemoGuide } from '@/lib/demoGuides';
 import Footer from '@/components/Footer';
 
 export const revalidate = 60;
@@ -53,6 +54,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailProps) 
   }
 
   const isActive = project.status === 'in_progress';
+  const demoGuide = getDemoGuide(project.slug, project.demo_url);
 
   return (
     <div className="min-h-screen bg-[#06080A] text-[#F3F5F7] font-sans">
@@ -79,6 +81,12 @@ export default async function ProjectDetailPage({ params }: ProjectDetailProps) 
             >
               {isActive ? 'Active Development' : 'Completed'}
             </span>
+            {demoGuide && (
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/15 border border-emerald-500/35 text-emerald-300">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                {demoGuide.badgeLabel}
+              </span>
+            )}
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white">
             {project.title}
@@ -100,6 +108,40 @@ export default async function ProjectDetailPage({ params }: ProjectDetailProps) 
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
           <div className="lg:col-span-2 space-y-10">
+            {demoGuide && project.demo_url && (
+              <section className="rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.07] p-6 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-300">
+                    <Sparkles size={14} />
+                    <span>Try This Demo in 60 Seconds</span>
+                  </div>
+                  <span className="text-[11px] font-mono text-emerald-200/80">
+                    {demoGuide.resetNote}
+                  </span>
+                </div>
+                <ol className="space-y-2 text-sm text-slate-200">
+                  {demoGuide.quickTrySteps.map((step, idx) => (
+                    <li key={idx} className="flex items-start gap-2.5">
+                      <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 border border-emerald-500/40 text-[11px] font-mono text-emerald-300 mt-0.5">
+                        {idx + 1}
+                      </span>
+                      <span className="leading-relaxed">{step}</span>
+                    </li>
+                  ))}
+                </ol>
+                <div className="pt-1">
+                  <a
+                    href={project.demo_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#06080A] text-xs font-mono font-semibold transition-colors"
+                  >
+                    <ExternalLink size={15} />
+                    <span>{demoGuide.ctaLabel}</span>
+                  </a>
+                </div>
+              </section>
+            )}
             <section>
               <h2 className="text-lg md:text-xl font-bold text-white mb-4">Overview</h2>
               <div className="text-sm md:text-base text-slate-300 leading-relaxed space-y-6">
@@ -230,7 +272,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailProps) 
                       className="text-xs font-mono font-semibold flex items-center justify-center gap-2 w-full py-3 bg-emerald-500 hover:bg-emerald-400 text-[#06080A] rounded-xl transition-colors"
                     >
                       <ExternalLink size={16} />
-                      <span>Live Demo</span>
+                      <span>{demoGuide ? demoGuide.ctaLabel : 'Live Demo'}</span>
                     </a>
                   )}
                 </div>
