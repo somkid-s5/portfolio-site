@@ -31,7 +31,7 @@ A public engineering portfolio presenting Somkid Sodsai's infrastructure operati
 
 ## Product preview
 
-The cover uses the portrait region of an existing homepage capture with current profile metrics from `src/lib/profileData.ts`. It is editorial artwork, not a new full-page screenshot. The previous full homepage capture contains superseded metrics and is not displayed here. Explore the current live views below.
+The cover incorporates the current live homepage screenshot captured in December 2026. The latest gallery below shows the homepage, project catalog and certifications.
 
 | View | Explore |
 | --- | --- |
