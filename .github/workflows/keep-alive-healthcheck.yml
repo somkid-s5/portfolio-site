@@ -1,0 +1,29 @@
+name: Daily Keep-Alive & Demo Health Check
+
+on:
+  schedule:
+    - cron: "0 21 * * *" # 04:00 UTC+7 (1 hour after daily demo resets)
+  workflow_dispatch:
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Portfolio Hub & keep Supabase 01-admin-panel awake
+        run: |
+          curl -fsS --retry 2 --max-time 30 "https://www.smart-th.com" > /dev/null
+          curl -fsS --retry 2 --max-time 30 "https://www.smart-th.com/projects" > /dev/null
+          echo "Portfolio Hub OK"
+
+      - name: Check all 5 Live Interactive Demos
+        run: |
+          curl -fsS --retry 2 --max-time 30 "https://demo-sysops.smart-th.com/api/demo/status" | grep -q '"demoMode":true'
+          echo "SysOps Demo OK"
+          curl -fsS --retry 2 --max-time 30 "https://demo-blog.smart-th.com" > /dev/null
+          echo "Blog Demo OK"
+          curl -fsS --retry 2 --max-time 30 "https://demo-kebdee.smart-th.com/api/rooms" > /dev/null
+          echo "KebDee Demo OK"
+          curl -fsS --retry 2 --max-time 30 "https://demo-nyra.smart-th.com" > /dev/null
+          echo "NYRA Simulator OK"
+          curl -fsS --retry 2 --max-time 30 "https://jamgeng.smart-th.com" > /dev/null
+          echo "Memory Sprint OK"

@@ -258,6 +258,7 @@ export const FLAGSHIP_PROJECT_SLUGS = [
   'infrahealth',
   'it-asset-inventory',
   'blog-app',
+  'line-archive',
   'nyra',
   'memory-sprint',
   'portfolio-lab',
