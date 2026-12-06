@@ -45,10 +45,10 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [
       {
-        url: '/portrait-hero.webp',
-        width: 928,
-        height: 1152,
-        alt: `${siteConfig.name} — System Administrator`,
+        url: '/og-card.png',
+        width: 1200,
+        height: 630,
+        alt: `${siteConfig.name} — System Administrator | Infrastructure & Cloud`,
       },
     ],
   },
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `${siteConfig.name} — ${siteConfig.shortName}`,
     description: siteConfig.description,
-    images: ['/portrait-hero.webp'],
+    images: ['/og-card.png'],
   },
 };
 
