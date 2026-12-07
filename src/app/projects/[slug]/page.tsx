@@ -39,9 +39,34 @@ export async function generateMetadata({ params }: ProjectDetailProps): Promise<
     };
   }
 
+  const projectUrl = `https://www.smart-th.com/projects/${project.slug}`;
+  const ogImage = project.cover_image_url || '/og-card.png';
+
   return {
     title: project.title,
     description: project.description,
+    alternates: {
+      canonical: projectUrl,
+    },
+    openGraph: {
+      title: `${project.title} | Somkid Sodsai`,
+      description: project.description,
+      url: projectUrl,
+      images: [
+        {
+          url: ogImage,
+          width: project.cover_image_url ? 1600 : 1200,
+          height: project.cover_image_url ? 900 : 630,
+          alt: project.title,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${project.title} | Somkid Sodsai`,
+      description: project.description,
+      images: [ogImage],
+    },
   };
 }
 
