@@ -90,7 +90,7 @@ export const experiences: ExperienceItem[] = [
     clientSite: 'Large Government Enterprise Client (3,000+ endpoints)',
     achievements: [
       'Corrected Fibre Channel SAN paths during electrical maintenance, restoring ESXi storage access and affected VM services.',
-      'Contributed to the client’s first Active Directory rollout for 3,000 endpoints — joining devices, migrating user data, and resolving domain trust and application compatibility issues on-site and remotely.',
+      'Executed domain joins, user data migration, and domain trust troubleshooting during the client’s first Active Directory rollout for 3,000+ endpoints, resolving application compatibility issues on-site and remotely.',
       'Resolved a degraded ZFS storage pool incident on an Oracle SPARC T8-1 server.',
       'Created and tested a P2V virtual machine copy of a legacy Windows Server 2008 R2 physical server using Disk2vhd and StarWind V2V Converter, verifying OS boot and application operation.',
     ],
