@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import ProjectCard from '@/components/features/projects/ProjectCard';
+import Certifications from '@/components/sections/Certifications';
 import { getDemoGuide } from '@/lib/demoGuides';
 import {
   credlyEventAndPathwayBadges,
@@ -10,6 +11,7 @@ import {
   sortProjectsForShowcase,
 } from '@/lib/profileData';
 import { formatCertPeriod, getCredentialHref } from '@/lib/certification-utils';
+import type { Certification } from '@/types/certification';
 import type { Project } from '@/types/project';
 
 // Mock next/navigation
@@ -141,5 +143,52 @@ describe('profileData hygiene', () => {
     expect(skillGroups.some((g) => g.id === 'hardware-storage')).toBe(true);
     const cloudGroup = skillGroups.find((g) => g.id === 'cloud-foundations');
     expect(cloudGroup?.items.some((item) => /Azure/i.test(item))).toBe(false);
+  });
+});
+
+const makeCert = (idx: number, highlight = false): Certification => ({
+  id: `cert-${idx}`,
+  cert_type: highlight ? 'exam' : 'training',
+  name: `Certificate ${idx}`,
+  vendor: 'Oracle',
+  category: highlight ? 'Certification' : 'Training',
+  level: 'Associate',
+  status: 'passed',
+  issue_date: '2026-01-01',
+  expiry_date: null,
+  credential_id: null,
+  credential_url: null,
+  score: null,
+  highlight,
+  notes: null,
+  created_at: '2026-01-01T00:00:00Z',
+  updated_at: '2026-01-01T00:00:00Z',
+  badge_image_url: null,
+});
+
+describe('Certifications section', () => {
+  it('renders highlighted certificates first and caps homepage grid at 20 cards (5 rows x 4 cols)', () => {
+    const mocks: Certification[] = [
+      makeCert(1, false),
+      makeCert(2, true),
+      makeCert(3, false),
+      makeCert(4, true),
+      makeCert(5, true),
+      makeCert(6, true),
+      ...Array.from({ length: 16 }, (_, i) => makeCert(i + 7, false)),
+    ];
+
+    render(<Certifications initialCertifications={mocks} />);
+
+    const headings = screen.getAllByRole('heading', { level: 3 });
+    expect(headings).toHaveLength(20);
+    expect(headings.slice(0, 4).map((h) => h.textContent)).toEqual([
+      'Certificate 2',
+      'Certificate 4',
+      'Certificate 5',
+      'Certificate 6',
+    ]);
+    expect(screen.queryByText('Certificate 21')).toBeNull();
+    expect(screen.queryByText('Certificate 22')).toBeNull();
   });
 });
