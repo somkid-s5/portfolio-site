@@ -18,7 +18,7 @@
 
 ## Overview
 
-A public engineering portfolio presenting Somkid Sodsai's infrastructure operations experience, technical skills, certifications, engineering projects, and technical documentation. The current profile describes 2+ years of enterprise data center experience, 250+ virtual workloads across VMware, Oracle Solaris and legacy Hyper-V, and 50+ physical servers. The December 2026 redesign introduces a dark editorial homepage and dedicated project detail pages; portfolio content is backed by Supabase and maintained through a separate admin application.
+A public engineering portfolio presenting Somkid Sodsai's infrastructure operations experience, technical skills, certifications, engineering projects, and technical documentation. The current profile describes 2+ years of enterprise data center experience managing 250+ virtual machines, 50+ physical servers, enterprise storage (HPE 3PAR, NetApp, FC SAN), and backup systems. The December 2026 redesign introduces a dark editorial homepage and dedicated project detail pages; portfolio content is backed by Supabase and maintained through a separate admin application.
 
 ## Features
 

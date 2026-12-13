@@ -128,12 +128,18 @@ describe('formatCertPeriod', () => {
 describe('profileData hygiene', () => {
   it('uses canonical www.smart-th.com URL and anonymized enterprise client label', () => {
     expect(profile.website).toBe('https://www.smart-th.com');
-    expect(experiences[0]?.clientSite).toBe('Large Government Enterprise Client (3,000+ endpoints)');
+    expect(profile.summary).not.toMatch(/Hyper-V/i);
+    expect(experiences[0]?.clientSite).toBe(
+      'Large Government Agency — Enterprise Data Center Operations',
+    );
   });
 
   it('excludes event badges and separates production vs learning skill tiers', () => {
     expect(credlyEventAndPathwayBadges.some((b) => /AI Skills Fest/i.test(b.name))).toBe(false);
     expect(skillGroups.some((g) => g.tier === 'production')).toBe(true);
     expect(skillGroups.some((g) => g.tier === 'learning')).toBe(true);
+    expect(skillGroups.some((g) => g.id === 'hardware-storage')).toBe(true);
+    const cloudGroup = skillGroups.find((g) => g.id === 'cloud-foundations');
+    expect(cloudGroup?.items.some((item) => /Azure/i.test(item))).toBe(false);
   });
 });
