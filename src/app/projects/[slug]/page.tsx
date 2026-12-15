@@ -7,7 +7,7 @@ import { supabase } from '@/lib/supabase';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft, Calendar, CheckCircle2, ExternalLink, Github, Layers, Sparkles } from 'lucide-react';
+import { ArrowLeft, Calendar, CheckCircle2, Cloud, ExternalLink, Github, Layers, ShieldCheck, Sparkles } from 'lucide-react';
 import { getDemoGuide } from '@/lib/demoGuides';
 import Footer from '@/components/Footer';
 
@@ -112,6 +112,12 @@ export default async function ProjectDetailPage({ params }: ProjectDetailProps) 
                 {demoGuide.badgeLabel}
               </span>
             )}
+            {demoGuide?.cloudDeployment && (
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-sky-500/15 border border-sky-500/35 text-sky-300">
+                <Cloud size={12} />
+                {demoGuide.cloudDeployment.badgeLabel}
+              </span>
+            )}
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white">
             {project.title}
@@ -164,6 +170,74 @@ export default async function ProjectDetailPage({ params }: ProjectDetailProps) 
                     <ExternalLink size={15} />
                     <span>{demoGuide.ctaLabel}</span>
                   </a>
+                </div>
+              </section>
+            )}
+            {demoGuide?.cloudDeployment && (
+              <section className="rounded-2xl border border-sky-500/30 bg-sky-500/[0.06] p-6 space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-sky-300">
+                    <Cloud size={15} />
+                    <span>{demoGuide.cloudDeployment.title}</span>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-md bg-sky-500/10 border border-sky-500/30 text-[11px] font-mono text-sky-200">
+                    {demoGuide.cloudDeployment.regionLabel}
+                  </span>
+                </div>
+
+                <a
+                  href={demoGuide.cloudDeployment.diagramSrc}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block rounded-xl overflow-hidden border border-white/15 bg-white hover:border-sky-400/60 transition-colors group"
+                  title="Click to open full-resolution GCP architecture diagram"
+                >
+                  <Image
+                    src={demoGuide.cloudDeployment.diagramSrc}
+                    alt={demoGuide.cloudDeployment.diagramAlt}
+                    width={1440}
+                    height={860}
+                    className="w-full h-auto block"
+                  />
+                </a>
+                <p className="text-[11px] font-mono text-slate-400 -mt-3">
+                  Click diagram to inspect full-resolution PNG (2880×1720)
+                </p>
+
+                <ul className="space-y-2.5 text-sm text-slate-200">
+                  {demoGuide.cloudDeployment.highlights.map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-2.5">
+                      <ShieldCheck size={16} className="text-sky-400 shrink-0 mt-0.5" />
+                      <span className="leading-relaxed">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {demoGuide.cloudDeployment.services.map((service) => (
+                    <span
+                      key={service}
+                      className="px-2.5 py-1 text-[11px] font-mono bg-[#06080A]/80 text-sky-300 border border-sky-500/25 rounded-md"
+                    >
+                      {service}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="pt-2 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
+                  <a
+                    href={demoGuide.cloudDeployment.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-200 text-xs font-mono font-semibold transition-colors shrink-0"
+                  >
+                    <Cloud size={15} />
+                    <span>{demoGuide.cloudDeployment.ctaLabel}</span>
+                    <ExternalLink size={13} className="opacity-75" />
+                  </a>
+                  <p className="text-[11px] font-mono text-slate-400 leading-relaxed">
+                    {demoGuide.cloudDeployment.availabilityNote}
+                  </p>
                 </div>
               </section>
             )}
@@ -298,6 +372,18 @@ export default async function ProjectDetailPage({ params }: ProjectDetailProps) 
                     >
                       <ExternalLink size={16} />
                       <span>{demoGuide ? demoGuide.ctaLabel : 'Live Demo'}</span>
+                    </a>
+                  )}
+                  {demoGuide?.cloudDeployment && (
+                    <a
+                      href={demoGuide.cloudDeployment.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs font-mono font-medium flex items-center justify-center gap-2 w-full py-3 bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/35 text-sky-300 rounded-xl transition-colors"
+                    >
+                      <Cloud size={15} />
+                      <span>{demoGuide.cloudDeployment.sidebarLabel}</span>
+                      <ExternalLink size={13} className="opacity-70" />
                     </a>
                   )}
                 </div>

@@ -93,7 +93,13 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
           <span>{categoryMeta.label}</span>
         </span>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-end gap-1.5">
+          {demoGuide?.cloudDeployment && (
+            <span className="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-mono rounded-full bg-sky-500/15 border border-sky-500/35 text-sky-300">
+              <Cloud size={11} />
+              {demoGuide.cloudDeployment.cardBadge}
+            </span>
+          )}
           {demoGuide && (
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-mono rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
